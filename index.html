@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Octopus AI — Your Second Brain</title>
+  <meta name="description" content="Octopus is the AI operating layer of your digital life — a second brain that analyzes, reasons, and reports what matters most.">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="background">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="14" fill="url(#gradient)" opacity="0.9"/>
+            <circle cx="16" cy="16" r="10" fill="url(#gradient2)" opacity="0.6"/>
+            <defs>
+              <linearGradient id="gradient" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0%" stop-color="#5e17eb"/>
+                <stop offset="100%" stop-color="#84cfcf"/>
+              </linearGradient>
+              <linearGradient id="gradient2" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0%" stop-color="#84cfcf"/>
+                <stop offset="100%" stop-color="#5e17eb"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="logo-text">Octopus</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="refreshBtn" aria-label="Refresh report">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 3V1M10 1L13 4M10 1L7 4M17 10C17 13.866 13.866 17 10 17M17 10C17 6.13401 13.866 3 10 3M3 10C3 6.13401 6.13401 3 10 3M3 10C3 13.866 6.13401 17 10 17M10 17V19M10 19L7 16M10 19L13 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="user-avatar">
+            <span>S</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <p class="hero-eyebrow">AI operating layer</p>
+            <h1>Octopus is the second brain for your entire digital life.</h1>
+            <p class="hero-description">
+              It quietly lives across your devices and apps — connecting, analyzing, reporting, and reasoning on the signals that actually matter. It's like Jarvis, but grounded in your real context.
+            </p>
+            <ul class="hero-highlights">
+              <li><span>🔗</span> Securely links to your phone, laptop, and cloud accounts.</li>
+              <li><span>🧠</span> Understands what you're really working on and what is urgent.</li>
+              <li><span>📊</span> Delivers a daily cognitive report with priorities and insights.</li>
+              <li><span>⚡</span> Anticipates conflicts, surfaces reminders, and suggests next steps.</li>
+            </ul>
+            <div class="hero-cta">
+              <button class="primary-btn">Request early access</button>
+              <button class="ghost-btn">See how it works</button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-live="polite">
+            <div class="hero-conversation">
+              <div class="message user">
+                <div class="message-label">You</div>
+                <p id="heroUserMessage"></p>
+              </div>
+              <div class="message octopus">
+                <div class="message-label">Octopus</div>
+                <p id="heroOctopusMessage"></p>
+              </div>
+            </div>
+            <div class="hero-system">
+              <div class="system-step" data-step="connect">
+                <div class="step-title">Connect</div>
+                <p class="step-detail" data-default="Links to MacBook, iPhone, Slack, Google, GitHub.">Links to MacBook, iPhone, Slack, Google, GitHub.</p>
+              </div>
+              <div class="system-step" data-step="analyze">
+                <div class="step-title">Analyze</div>
+                <p class="step-detail" data-default="Scans emails, meetings, files, and app usage for patterns.">Scans emails, meetings, files, and app usage for patterns.</p>
+              </div>
+              <div class="system-step" data-step="report">
+                <div class="step-title">Report</div>
+                <p class="step-detail" data-default="Builds a daily cognitive report with key events.">Builds a daily cognitive report with key events.</p>
+              </div>
+              <div class="system-step" data-step="reason">
+                <div class="step-title">Reason</div>
+                <p class="step-detail" data-default="Anticipates conflicts and suggests next actions.">Anticipates conflicts and suggests next actions.</p>
+              </div>
+            </div>
+            <div class="hero-report">
+              <div class="report-header">
+                <div>
+                  <span class="report-badge">Cognitive Report</span>
+                  <strong>Today · 08:02</strong>
+                </div>
+                <button class="report-trigger" id="heroTriggerBtn">Memory Retrieval</button>
+              </div>
+              <ul class="hero-report-list" id="heroReportList"></ul>
+            </div>
+            <div class="memory-panel">
+              <div class="memory-card primary">
+                <div class="memory-label">Awareness Pin</div>
+                <p id="heroMemoryPrimary"></p>
+                <span id="heroMemoryMeta"></span>
+              </div>
+              <div class="memory-card secondary">
+                <div class="memory-label">Context Thread</div>
+                <p id="heroMemorySecondary"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Greeting Section -->
+      <section class="greeting-section">
+        <div class="greeting-time" id="timeLabel"></div>
+        <h1 class="greeting-text" id="greetingText">
+          <span class="greeting-word">Morning</span>, <span class="user-name">Salama</span>. Here's your day:
+        </h1>
+      </section>
+
+      <!-- Cognitive Report Grid -->
+      <section class="report-grid">
+        <!-- Card 1: Meetings -->
+        <article class="report-card card-meetings">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M16 2V6M8 2V6M3 10H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h2 class="card-title">Meetings</h2>
+          </div>
+          <div class="card-body">
+            <div class="stat-badge">
+              <span class="stat-number">3</span>
+              <span class="stat-text">meetings today</span>
+            </div>
+            <ul class="insight-list">
+              <li class="insight-item">
+                <div class="insight-badge badge-rescheduled">Rescheduled</div>
+                <div class="insight-content">
+                  <strong>Team Standup</strong>
+                  <span class="insight-meta">10:00 AM → 10:30 AM</span>
+                </div>
+              </li>
+              <li class="insight-item">
+                <div class="insight-content">
+                  <strong>Client Review</strong>
+                  <span class="insight-meta">2:00 PM - 3:00 PM</span>
+                </div>
+              </li>
+              <li class="insight-item">
+                <div class="insight-content">
+                  <strong>Product Planning</strong>
+                  <span class="insight-meta">4:00 PM - 5:00 PM</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 2: Files & Documents -->
+        <article class="report-card card-files">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M14 2V8H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h2 class="card-title">Files & Documents</h2>
+          </div>
+          <div class="card-body">
+            <div class="insight-item insight-highlight">
+              <div class="insight-content">
+                <strong>New client brief uploaded</strong>
+                <span class="insight-meta">Added to Drive yesterday</span>
+                <p class="insight-description">I've summarized the key points for you. The client wants to focus on mobile-first design with emphasis on accessibility features.</p>
+              </div>
+              <button class="action-button">View Summary</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Work Activity -->
+        <article class="report-card card-activity">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M8 21H16M12 17V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h2 class="card-title">Work Activity</h2>
+          </div>
+          <div class="card-body">
+            <div class="insight-item">
+              <div class="insight-content">
+                <strong>API Debugging Session</strong>
+                <span class="insight-meta">2 hours yesterday</span>
+                <p class="insight-description">You spent significant time debugging API errors. Related task still open on GitHub.</p>
+              </div>
+            </div>
+            <div class="insight-item insight-action">
+              <div class="insight-content">
+                <strong>GitHub PR #142</strong>
+                <span class="insight-meta">Pending review</span>
+                <p class="insight-description">This pull request is ready for review and relates to your recent debugging work.</p>
+              </div>
+              <button class="action-button">Review PR</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Focus Time -->
+        <article class="report-card card-focus">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h2 class="card-title">Focus Time</h2>
+          </div>
+          <div class="card-body">
+            <div class="insight-item insight-highlight">
+              <div class="insight-content">
+                <strong>Focused coding time blocked</strong>
+                <span class="insight-meta">1 hour this afternoon</span>
+                <p class="insight-description">I've automatically blocked 1:00 PM - 2:00 PM for focused coding time based on your calendar and work patterns.</p>
+              </div>
+              <button class="action-button action-secondary">Adjust</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: Insights & Patterns -->
+        <article class="report-card card-insights">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 16V12M12 8H12.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h2 class="card-title">Insights & Patterns</h2>
+          </div>
+          <div class="card-body">
+            <ul class="insight-list">
+              <li class="insight-item">
+                <div class="insight-content">
+                  <strong>Email Response Pattern</strong>
+                  <p class="insight-description">You typically respond to client emails within 2 hours. 3 unread client emails detected.</p>
+                </div>
+              </li>
+              <li class="insight-item">
+                <div class="insight-content">
+                  <strong>Calendar Optimization</strong>
+                  <p class="insight-description">Tomorrow's meeting overlaps with your usual focus block. Consider rescheduling one.</p>
+                </div>
+              </li>
+              <li class="insight-item">
+                <div class="insight-content">
+                  <strong>Contextual Reminder</strong>
+                  <p class="insight-description">Last week you researched API rate limiting — here's the document you'll likely need again.</p>
+                </div>
+                <button class="action-button action-small">Open Doc</button>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 6: Quick Actions -->
+        <article class="report-card card-actions">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h2 class="card-title">Suggested Actions</h2>
+          </div>
+          <div class="card-body">
+            <div class="actions-grid">
+              <button class="quick-action">
+                <div class="quick-action-icon">📧</div>
+                <span>Review 3 unread emails</span>
+              </button>
+              <button class="quick-action">
+                <div class="quick-action-icon">✅</div>
+                <span>Review PR #142</span>
+              </button>
+              <button class="quick-action">
+                <div class="quick-action-icon">📝</div>
+                <span>Read client brief summary</span>
+              </button>
+              <button class="quick-action">
+                <div class="quick-action-icon">🔔</div>
+                <span>2 new meeting requests</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Summary Stats -->
+      <section class="stats-section">
+        <div class="stat-box">
+          <div class="stat-value" data-target="5">0</div>
+          <div class="stat-label">Key Events</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" data-target="3">0</div>
+          <div class="stat-label">Insights</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" data-target="4">0</div>
+          <div class="stat-label">Actions</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" data-target="1">0</div>
+          <div class="stat-label">Focus Blocks</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
